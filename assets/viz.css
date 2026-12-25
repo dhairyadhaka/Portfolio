@@ -1,0 +1,25 @@
+/* Project visuals: the claim flow and the FoodLit screens.
+   Colours come from each page's --c-* tokens. Everything is readable when nothing moves. */
+.viz{position:relative;background:var(--c-stage);border-radius:12px;padding:32px;display:flex;flex-direction:column;justify-content:center;color:var(--c-ink);font-size:14px;line-height:1.35}
+.viz p{margin:0}
+.viz .n{border:1px solid var(--c-line2);background:var(--c-bg);border-radius:8px;padding:9px 12px;text-align:center;transition:background .35s ease,border-color .35s ease,color .35s ease}
+.viz .n.on{background:#FFE58A;border-color:#FFE58A;color:#18181B}
+.viz .r{display:grid;gap:8px}
+.viz .r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.viz .r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.viz .r .n{padding:9px 4px;font-size:13px;display:grid;place-items:center}
+.viz .pipe{height:22px;width:1px;background:var(--c-line2);margin:0 auto;position:relative}
+.viz .pipe::after{content:"";position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--c-ink);opacity:0}
+.viz .pipe.go::after{animation:vzDrop .5s ease-in-out}
+@keyframes vzDrop{0%{opacity:1;transform:none}100%{opacity:1;transform:translateY(20px)}}
+.viz.shots{padding:24px 16px 0;overflow:hidden;justify-content:flex-end}
+.viz .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.viz .phones figure{margin:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:translateY(28px)}
+.viz .phones figure.on{transform:none}
+.viz .phones figcaption{font-size:13px;text-align:center;margin-bottom:10px}
+.viz .phones .s{aspect-ratio:9/18.5;overflow:hidden;border-radius:12px 12px 0 0;border:1px solid var(--c-line2);border-bottom:0;background:#0B0B0C}
+.viz .phones img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+@media (max-width:480px){.viz{padding:18px 14px}.viz .r5{grid-template-columns:repeat(6,minmax(0,1fr))}.viz .r5 .n{grid-column:span 2}.viz .r5 .n:nth-child(n+4){grid-column:span 3}.viz .phones{gap:8px}}
+@media (prefers-reduced-motion:reduce){.viz *{transition:none!important;animation:none!important}.viz .phones figure{transform:none;opacity:1}}
+.pause{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--c-muted);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.pause:hover{color:var(--c-ink)}
